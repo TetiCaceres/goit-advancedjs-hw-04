@@ -2,8 +2,8 @@ import axios from 'axios';
 
 const API_KEY = '56163267-d67680dfcd9b48fc177fcac91';
 
-export function getImagesByQuery(query) {
-  return axios
+export async function getImagesByQuery(query, currentPage) {
+  const response = await axios
     .get('https://pixabay.com/api/', {
       params: {
         key: API_KEY,
@@ -11,9 +11,11 @@ export function getImagesByQuery(query) {
         image_type: 'photo',
         orientation: 'horizontal',
         safesearch: true,
+        page:currentPage,
+        per_page: 15,
       },
-    })
-    .then(response => response.data);
+    });
+    return response.data;
 }
 
 

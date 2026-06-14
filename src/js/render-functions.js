@@ -48,3 +48,9 @@ export function showLoader() {
 export function hideLoader() {
   document.querySelector('.loader').classList.add('hidden');
 }
+export function showLoadMoreButton() {
+  document.querySelector('.js-load-more').classList.remove('hidden')
+ }
+export function hideLoadMoreButton() { 
+  document.querySelector('.js-load-more').classList.add('hidden');
+}
